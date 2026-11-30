@@ -45,3 +45,7 @@ autocmd FileType make setlocal noexpandtab
 
 " command completion more like bash
 set wildmode=longest:full,full
+
+" --- spell checking: US English, British English, French ---
+set spelllang=en_us,en_gb,fr
+autocmd FileType text,markdown,gitcommit,org setlocal spell
