@@ -1,6 +1,8 @@
 local M = {}
 
 function M.setup(app_focus)
+	hs.hotkey.bind({ "ctrl", "alt" }, "L", hs.caffeinate.lockScreen)
+
 	-- Ctrl-shift + Number bindings for left-handed access
 	hs.hotkey.bind({ "ctrl", "shift" }, "1", app_focus.focus_or_launch_emacs)
 	hs.hotkey.bind({ "ctrl", "shift" }, "2", function() app_focus.focus_or_launch_with_cmd_n("Ghostty") end)
