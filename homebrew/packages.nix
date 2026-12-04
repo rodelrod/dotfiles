@@ -32,6 +32,7 @@
     "meld"
     "obsidian"
     "raycast"
+    "rex-app"
     "ukelele"
     "visual-studio-code"
     "xmind"

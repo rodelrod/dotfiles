@@ -98,7 +98,7 @@ in
       # Local machine-only secrets and overrides.
       [[ -f ~/.zshenv.local ]] && source ~/.zshenv.local
     '';
-    initContent = ''
+    initContent = lib.mkMerge [ ''
       setopt extendedglob
 
       source <(just --completions zsh)
@@ -110,7 +110,12 @@ in
 
       # Local machine-only secrets and overrides.
       [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
-    '';
+    '' (lib.mkOrder 2100 ''
+      # Rex puts its matching CLI here; restore it after host PATH setup.
+      if [[ -n "''${REX_BIN_DIR:-}" ]]; then
+        export PATH="$REX_BIN_DIR:$PATH"
+      fi
+    '') ];
   };
 
   programs.starship = {
