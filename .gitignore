@@ -1,5 +1,6 @@
 *.code-workspace
 .nvimlog
+nvim.log
 config/nvim/.luarc.json
 .DS_Store
 .github
