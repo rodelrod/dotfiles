@@ -165,6 +165,16 @@ After applying your macOS config, enable the rules you want in Karabiner-Element
 3. Click `Add predefined rule`.
 4. Enable the rules you want (for example: Both Shifts Toggle Caps Lock, Right Option Hyper, Disable Cmd-H).
 
+## Rex
+
+Homebrew installs the Rex app and CLI through `rex-app`. Home Manager links
+`config/rex/init.lua` to `~/.config/rex/init.lua` on both macOS hosts.
+
+Edit the Lua file in this repo, apply the host configuration, then run
+`rex config reload`. Use `rex config check config/rex/init.lua` to validate
+changes before applying them. App preferences remain managed through Rex's
+settings UI.
+
 ## Hammerspoon
 
 Hammerspoon config is tracked in this repo and installed via Home Manager to:

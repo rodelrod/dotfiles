@@ -1,6 +1,9 @@
 { config, pkgs, lib, ... }:
 
 {
+  # Rex's app preferences stay writable; manage only its Lua configuration.
+  xdg.configFile."rex/init.lua".source = ../config/rex/init.lua;
+
   # Both Apple Silicon hosts use /opt/homebrew. Keep Docker's config.json
   # writable (contexts/authentication) and expose Brew plugins via user links.
   home.file.".docker/cli-plugins/docker-compose".source =
