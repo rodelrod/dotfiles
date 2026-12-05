@@ -19,11 +19,11 @@
   sharedCasks = [
     "alt-tab"
     "itsycal"
-    "cursor"
     "dbeaver-community"
     "drawio"
     "ghostty"
     "google-gemini"
+    "grok-build-app"
     "grandperspective"
     "hammerspoon"
     "insomnia"
