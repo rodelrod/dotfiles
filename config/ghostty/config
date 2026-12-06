@@ -1,4 +1,5 @@
 # Ghostty configuration managed by Home Manager.
+macos-option-as-alt = left
 keybind = global:ctrl+escape=toggle_quick_terminal
 keybind = ctrl+minus=text:\x1f
 background-opacity = 0.97

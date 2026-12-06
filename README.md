@@ -175,6 +175,15 @@ Edit the Lua file in this repo, apply the host configuration, then run
 changes before applying them. App preferences remain managed through Rex's
 settings UI.
 
+Set these by hand on each machine:
+
+- **Settings › Terminal › Keyboard › Option key → Left sends Alt.** Left Option
+  then sends Meta (e.g. `M-x`, LazyVim `<A-j>`), while Right Option keeps typing
+  the custom keyboard layout's characters (arrows on `hjkl`, accents). A
+  `.keylayout` can't tell left and right Option apart, so this must be set in
+  each terminal app; Ghostty's equivalent is `macos-option-as-alt = left` in
+  `config/ghostty/config`.
+
 ## Hammerspoon
 
 Hammerspoon config is tracked in this repo and installed via Home Manager to:
