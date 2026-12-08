@@ -1,5 +1,6 @@
 rex.bind("ctrl+a>a", "pane.send_key", { key = "ctrl+a" })
 rex.bind("ctrl+a>shift+r", "client.config.reload")
+rex.bind("ctrl+a>[", "pane.copy_mode.enter")
 rex.bind("ctrl+a>c", "client.tab.new")
 rex.bind("ctrl+a>ctrl+c", "client.tab.new")
 rex.bind("ctrl+a>shift+\\", "pane.split", { direction = "right" })
