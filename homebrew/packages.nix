@@ -17,7 +17,7 @@
   ];
 
   sharedCasks = [
-    "alt-tab"
+    "bettercmdtab"
     "itsycal"
     "dbeaver-community"
     "drawio"
