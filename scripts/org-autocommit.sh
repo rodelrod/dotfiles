@@ -86,6 +86,32 @@ notify_user() {
   fi
 }
 
+# Tell the user when a file on disk is newly ignored by .gitignore (so it will
+# never be committed). The first run only records the list; later runs notify
+# about entries that were not in the previous list.
+notify_new_ignored() {
+  local repo="$1"
+  local state now new
+
+  state="$(git -C "$repo" rev-parse --absolute-git-dir 2>/dev/null)/org-autocommit-ignored" || return 0
+
+  now="$(git -C "$repo" ls-files --others --ignored --exclude-standard --directory 2>/dev/null \
+    | { grep -v '\.DS_Store$' || true; } \
+    | LC_ALL=C sort)" || return 0
+
+  if [[ -f "$state" ]]; then
+    new="$(LC_ALL=C comm -13 "$state" <(printf '%s\n' "$now") | { grep -v '^$' || true; })"
+    if [[ -n "$new" && "$DRY_RUN" != "1" ]]; then
+      log "Ignored by .gitignore (not committed): $(printf '%s\n' "$new" | tr '\n' ' ')"
+      notify_user "Not committed: $(basename "$repo")" "$(printf '%s\n' "$new" | head -n 3 | tr '\n' ' ')"
+    fi
+  fi
+
+  if [[ "$DRY_RUN" != "1" ]]; then
+    printf '%s\n' "$now" > "$state"
+  fi
+}
+
 abort_with_notification() {
   local reason="$1"
   log "$reason"
@@ -399,6 +425,8 @@ run_full_sync_mode() {
     log "Org repo is clean and in sync."
   fi
 }
+
+notify_new_ignored "$ORG_DIR" || true
 
 case "$MODE" in
   commit-only)
